@@ -11,7 +11,19 @@ fun main() {
         return
     }
 
-    val standardizedString = inputString.replace(':', ',')
+    var valueString = inputString
+    if (inputString.startsWith("//")) {
+        val endIndex = inputString.indexOf("\\n")
+
+        if (endIndex != -1) {
+            val customDelimiter = inputString.substring(2, endIndex)
+
+            valueString = inputString.substring(endIndex + 2)
+            valueString = valueString.replace(customDelimiter, ",")
+        }
+    }
+
+    val standardizedString = valueString.replace(':', ',')
     val numbers = standardizedString.split(',')
 
     var sum = 0
