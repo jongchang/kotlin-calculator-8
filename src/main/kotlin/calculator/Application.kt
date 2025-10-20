@@ -12,6 +12,7 @@ fun main() {
     }
 
     var valueString = inputString
+
     if (inputString.startsWith("//")) {
         val endIndex = inputString.indexOf("\\n")
 
@@ -29,9 +30,31 @@ fun main() {
     var sum = 0
 
     for (number in numbers) {
-        sum += number.toInt()
+        if (number.isBlank()) {
+            continue
+        }
+
+        val number = number.toIntOrNull()
+
+        if (number == null) {
+            throw IllegalArgumentException("숫자 이외의 값이 입력되었습니다: $number")
+        }
+
+        if (number < 0) {
+            throw IllegalArgumentException("음수가 입력되었습니다: $number")
+        }
+
+        sum += number
     }
 
     println("결과 : $sum")
+
+
+
+
+
+
+
+
 
 }
